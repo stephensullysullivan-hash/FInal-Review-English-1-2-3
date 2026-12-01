@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills Review Studio</title>
+<style>
+:root{--bg:#0b1d3a;--bg2:#12294f;--card:#f6f3ec;--ink:#14213d;--gold:#ffc83d;--blue:#2f6fdb;--green:#1b8a4b;--orange:#d9650a;--purple:#7b3fc4;--teal:#0d8a8a;--pink:#c2306b;--muted:#4a5568}
+body.hc{--bg:#000;--bg2:#000;--card:#fff;--ink:#000;--gold:#ffe14d;--blue:#0036a3;--green:#006b2d;--orange:#8a3a00;--purple:#4b0082;--teal:#005a5a;--pink:#8a0040;--muted:#000}
+*{box-sizing:border-box}
+html{font-size:26px}
+body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.3;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.6rem 1rem;background:var(--bg2);border-bottom:3px solid var(--gold)}
+header h1{font-size:1.1rem;margin:0;color:var(--gold);margin-right:auto}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap}
+.tab{background:transparent;color:#fff;border:3px solid #6f86b3;border-radius:.7rem;padding:.25rem 1rem;font-weight:800;font-size:.9rem}
+.tab[aria-selected="true"]{background:var(--gold);color:#000;border-color:var(--gold)}
+.tools{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.tools button{background:transparent;color:#fff;border:2px solid #6f86b3;border-radius:.5rem;padding:.15rem .6rem;font-size:.65rem}
+.tools button[aria-pressed="true"]{background:var(--gold);color:#000;border-color:var(--gold)}
+.clock{font-size:1.1rem;font-weight:900;color:var(--gold);min-width:3.5rem;text-align:center}
+.clock.done{color:#ff8a8a}
+main{flex:1;max-width:72rem;width:100%;margin:0 auto;padding:.8rem 1rem 1rem}
+.stage{background:var(--card);color:var(--ink);border:5px solid var(--gold);border-radius:1.1rem;padding:1rem 1.6rem 1.2rem;min-height:21rem}
+.eyebrow{font-size:.6rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin:0}
+body.hc .eyebrow{color:#000}
+.big{font-size:2.1rem;font-weight:800;line-height:1.35;margin:.5rem 0}
+.mid{font-size:1.25rem;font-weight:700;margin:.5rem 0}
+.frame{font-size:1rem;font-weight:700;color:var(--muted);margin:.4rem 0}
+.w{background:var(--orange);color:#fff;border-radius:.4rem;padding:0 .35rem}
+.c{background:var(--gold);color:#000;border-radius:.4rem;padding:0 .3rem}
+.pill{display:inline-block;background:var(--blue);color:#fff;border-radius:2rem;padding:.1rem .9rem;font-weight:800;font-size:.9rem;margin:.3rem .5rem .3rem 0}
+.meaning{background:#d9f2e2;border:4px solid var(--green);color:var(--ink);border-radius:.8rem;padding:.4rem 1rem;font-size:1.5rem;font-weight:800;margin-top:.7rem}
+body.hc .meaning{background:#fff}
+.slots{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.slot{background:#fff;color:var(--ink);border:4px solid var(--blue);border-radius:.7rem;padding:.2rem .9rem;font-weight:800;font-size:1rem}
+.slot[aria-pressed="true"]{background:var(--blue);color:#fff}
+.slot.has{border-color:var(--green)}
+.panel{background:#fff;border:3px dashed var(--blue);border-radius:.8rem;padding:.6rem .8rem;margin-top:.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.chip{background:var(--blue);color:#fff;border:3px solid var(--blue);border-radius:.6rem;padding:.2rem .8rem;font-size:.95rem;font-weight:700}
+.chip.on{background:var(--green);border-color:var(--green)}
+.chip.alt{background:#fff;color:var(--blue)}
+input[type=text]{font:inherit;font-size:.95rem;padding:.2rem .6rem;border:3px solid var(--blue);border-radius:.6rem;min-width:12rem;color:var(--ink);background:#fff}
+.s-kind{color:var(--purple)} .s-how{color:var(--teal)} .s-where{color:var(--green)} .s-when{color:var(--orange)} .s-why{color:var(--pink)}
+.big .d{border-bottom:5px solid currentColor;font-weight:900}
+.pair{display:grid;gap:.5rem;margin:.4rem 0}
+.sent{background:#fff;border:3px solid var(--blue);border-radius:.7rem;padding:.3rem 1rem;font-size:1.7rem;font-weight:800}
+.join{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.jw{background:#fff;color:var(--blue);border:4px solid var(--blue);border-radius:.8rem;padding:.2rem 1.1rem;font-size:1.3rem;font-weight:900}
+.jw[aria-pressed="true"]{background:var(--blue);color:#fff}
+.res{border-radius:.8rem;padding:.4rem 1rem;margin-top:.5rem;font-size:1.7rem;font-weight:800;border:4px solid}
+.res b{background:var(--gold);color:#000;border-radius:.3rem;padding:0 .25rem}
+.res.best{background:#d9f2e2;border-color:var(--green)} .res.ok{background:#fff1cc;border-color:#c9a000} .res.no{background:#ffe2d1;border-color:var(--orange)}
+body.hc .res{background:#fff}
+.tag{font-size:.85rem;font-weight:900;margin-top:.3rem}
+.note{font-size:.95rem;font-weight:700;color:var(--muted);margin:.2rem 0 0}
+.best-list{background:#fff;border:3px solid var(--green);border-radius:.8rem;padding:.4rem 1rem;margin-top:.6rem;font-size:1.1rem;font-weight:700}
+.best-list b{background:var(--gold);color:#000;border-radius:.3rem;padding:0 .2rem}
+footer{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;padding:.4rem 1rem .8rem;max-width:72rem;width:100%;margin:0 auto}
+.nav{background:var(--bg2);color:#fff;border:3px solid #6f86b3;border-radius:.8rem;padding:.3rem 1.2rem;font-weight:800;font-size:1rem}
+.nav:disabled{opacity:.4}
+.main{background:var(--gold);color:#000;border:3px solid var(--gold);border-radius:.8rem;padding:.3rem 1.6rem;font-weight:900;font-size:1.15rem}
+.count{font-weight:800;font-size:.9rem;min-width:7rem;text-align:center}
+.hint{font-size:.6rem;color:#b7c6e6;width:100%;text-align:center}
+.board{display:none;gap:.6rem;flex-wrap:wrap;padding:.4rem 1rem;justify-content:center;background:var(--bg2)}
+.board.show{display:flex}
+.team{border:3px solid #6f86b3;border-radius:.8rem;padding:.2rem .6rem;display:flex;align-items:center;gap:.4rem}
+.team input{width:6.5rem;min-width:0;font-size:.7rem;padding:.05rem .3rem;border-width:2px}
+.team .sc{font-size:1.3rem;font-weight:900;min-width:2rem;text-align:center;color:var(--gold)}
+.team button{background:var(--blue);color:#fff;border:0;border-radius:.4rem;font-size:.8rem;font-weight:900;width:1.8rem;height:1.8rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Skills Review Studio</h1>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tools">
+    <span class="clock" id="clock" aria-live="off"></span>
+    <button type="button" data-t="30">30s</button>
+    <button type="button" data-t="60">60s</button>
+    <button type="button" id="b-score" aria-pressed="false">Teams</button>
+    <button type="button" id="b-small" aria-label="Smaller text">A&minus;</button>
+    <button type="button" id="b-big" aria-label="Larger text">A+</button>
+    <button type="button" id="b-hc" aria-pressed="false">High contrast</button>
+  </div>
+</header>
+<div class="board" id="board" aria-label="Team scores"></div>
+<main><section class="stage" id="stage" aria-live="polite"></section></main>
+<footer>
+  <button class="nav" id="prev" type="button">◀ Back</button>
+  <span class="count" id="count"></span>
+  <button class="main" id="act" type="button"></button>
+  <button class="nav" id="next" type="button">Next ▶</button>
+  <p class="hint">Keyboard: Space or Enter = next step · ← → = change item · 1, 2, 3 = change skill</p>
+</footer>
+
+<script>
+/* ============ CONTENT (edit here) ============ */
+var CLUES = [
+  { word:'TAILOR', type:'Definition', meaning:'a person who makes and fixes clothes',
+    toks:[['t','A '],['w','tailor'],['t',' '],['c','is a person who makes and fixes clothes'],['t','.']] },
+  { word:'MAMMALS', type:'Example', meaning:'animals like dogs, whales, and bats',
+    toks:[['t','Our class studied '],['w','mammals'],['t',', '],['c','such as dogs, whales, and bats'],['t','.']] },
+  { word:'NOCTURNAL', type:'Opposite', meaning:'active at night',
+    toks:[['t','Some animals are '],['w','nocturnal'],['t',', '],['c','but others are active during the day'],['t','.']] },
+  { word:'SPACIOUS', type:'Description', meaning:'having a lot of room',
+    toks:[['t','The room was '],['w','spacious'],['t','. '],['c','Twenty students could sit, stand, and walk around with space left over.']] },
+  { word:'DROUGHT', type:'Definition (between commas)', meaning:'a long time with no rain',
+    toks:[['t','A '],['w','drought'],['t',', '],['c','a long time with no rain'],['t',', hurt the farmers’ crops.']] },
+  { word:'RELUCTANT', type:'Description', meaning:'not wanting to do something',
+    toks:[['t','The puppy was '],['w','reluctant'],['t',' to take a bath. '],['c','He pulled back, hid under the bed, and would not move.']] },
+  { word:'APPREHENSIVE', type:'Description', meaning:'nervous or worried',
+    toks:[['t','Dana felt '],['w','apprehensive'],['t',' before her speech. '],['c','Her hands shook, her stomach hurt, and she kept checking her notes again and again.']] }
+];
+
+var SLOTS = [['kind','What kind?'],['how','How?'],['where','Where?'],['when','When?'],['why','Why?']];
+var DETAILS = [
+  { det:'The', noun:'boy', verb:'ran',
+    kind:['tall','tired','young'], how:['quickly','happily','without stopping'],
+    where:['to the bus','down the street','across the field'], when:['after school','this morning','every day'],
+    why:['because he was late','because he loves to race','because the game was starting'] },
+  { det:'The', noun:'dog', verb:'slept',
+    kind:['small','old','brown'], how:['quietly','peacefully','soundly'],
+    where:['on the couch','in the yard','under the table'], when:['all afternoon','last night','after dinner'],
+    why:['because it was tired','because it ran all day','because the house was warm'] },
+  { det:'The', noun:'students', verb:'worked',
+    kind:['busy','quiet','careful'], how:['quietly','together','carefully'],
+    where:['in the library','at their desks','outside'], when:['after lunch','on Friday','all period'],
+    why:['because the project was due','because they wanted a good grade','because a test was coming'] },
+  { det:'A', noun:'girl', verb:'walked',
+    kind:['young','nervous','happy'], how:['slowly','quietly','with a smile'],
+    where:['down the hall','along the river','into the room'], when:['at noon','after the bell','yesterday'],
+    why:['because she was early','because she liked the view','because she was thinking'] }
+];
+
+var JOINS = ['and','but','so','because','although'];
+var COMBINE = [
+  { a:'Lena sings.', b:'Lena dances.', res:{
+    and:['best','Lena sings *and* dances.','Same doer, so say “Lena” one time. No comma needed.'],
+    but:['no','Lena sings, *but* she dances.'], so:['no','Lena sings, *so* she dances.'],
+    because:['no','Lena sings *because* she dances.'], although:['no','*Although* Lena sings, she dances.'] } },
+  { a:'It was raining.', b:'We stayed inside.', res:{
+    and:['ok','It was raining, *and* we stayed inside.','Correct, but “and” does not show the result.'],
+    but:['no','It was raining, *but* we stayed inside.'],
+    so:['best','It was raining, *so* we stayed inside.','Put a comma before “so” when it joins two full ideas.'],
+    because:['best','We stayed inside *because* it was raining.','The reason goes after “because.” In the middle, usually no comma.'],
+    although:['no','*Although* it was raining, we stayed inside.'] } },
+  { a:'The bus was late.', b:'Ana arrived on time.', res:{
+    and:['ok','The bus was late, *and* Ana arrived on time.','Correct, but “and” does not show the surprise.'],
+    but:['best','The bus was late, *but* Ana arrived on time.','Put a comma before “but.”'],
+    so:['no','The bus was late, *so* Ana arrived on time.'], because:['no','Ana arrived on time *because* the bus was late.'],
+    although:['best','*Although* the bus was late, Ana arrived on time.','“Although” starts the sentence, so put a comma after the first idea.'] } },
+  { a:'Sam studied every night.', b:'Sam passed the test.', res:{
+    and:['ok','Sam studied every night, *and* he passed the test.','Correct, but “and” does not show the reason.'],
+    but:['no','Sam studied every night, *but* he passed the test.'],
+    so:['best','Sam studied every night, *so* he passed the test.','Comma before “so.”'],
+    because:['best','Sam passed the test *because* he studied every night.','“Because” gives the reason. Say “he” so you do not repeat “Sam.”'],
+    although:['no','*Although* Sam studied every night, he passed the test.'] } },
+  { a:'I like tea.', b:'I do not like coffee.', res:{
+    and:['ok','I like tea, *and* I do not like coffee.','Correct, but “but” shows the difference better.'],
+    but:['best','I like tea, *but* I do not like coffee.','“But” shows a difference. Comma before “but.”'],
+    so:['no','I like tea, *so* I do not like coffee.'], because:['no','I like tea *because* I do not like coffee.'],
+    although:['no','*Although* I like tea, I do not like coffee.'] } },
+  { a:'The test was hard.', b:'Maria passed.', res:{
+    and:['ok','The test was hard, *and* Maria passed.','Correct, but it does not show the surprise.'],
+    but:['best','The test was hard, *but* Maria passed.'],
+    so:['no','The test was hard, *so* Maria passed.'], because:['no','Maria passed *because* the test was hard.'],
+    although:['best','*Although* the test was hard, Maria passed.','Comma after the first idea.'] } },
+  { a:'Ben was hungry.', b:'Ben made a sandwich.', res:{
+    and:['ok','Ben was hungry, *and* he made a sandwich.','Correct, but “so” or “because” show the reason.'],
+    but:['no','Ben was hungry, *but* he made a sandwich.'],
+    so:['best','Ben was hungry, *so* he made a sandwich.','Comma before “so.”'],
+    because:['best','Ben made a sandwich *because* he was hungry.'],
+    although:['no','*Although* Ben was hungry, he made a sandwich.'] } }
+];
+
+/* ============ ENGINE ============ */
+var MODES = [
+  { id:'clues',   name:'1 · Clue Hunt',      n:function(){return CLUES.length;} },
+  { id:'details', name:'2 · Detail Builder', n:function(){return DETAILS.length;} },
+  { id:'combine', name:'3 · Combine Lab',    n:function(){return COMBINE.length;} }
+];
+var $ = function (id) { return document.getElementById(id); };
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+var st = { mode:0, idx:[0,0,0], step:0, slots:{}, open:'kind', pick:null, showBest:false, size:26, teams:[{n:'Team 1',s:0},{n:'Team 2',s:0},{n:'Team 3',s:0},{n:'Team 4',s:0}], boardOn:false };
+
+function reset() { st.step = 0; st.slots = {}; st.open = 'kind'; st.pick = null; st.showBest = false; }
+function mode() { return MODES[st.mode]; }
+function cur() { return st.idx[st.mode]; }
+
+function richText(parent, s) { /* *word* becomes a highlighted word */
+  s.split('*').forEach(function (p, i) { if (!p) return; var n = i % 2 ? el('b', null, p) : document.createTextNode(p); parent.appendChild(n); });
+}
+
+function render() {
+  var tabs = $('tabs'); tabs.innerHTML = '';
+  MODES.forEach(function (m, i) {
+    var b = el('button', 'tab', m.name); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === st.mode);
+    b.onclick = function () { st.mode = i; reset(); render(); };
+    tabs.appendChild(b);
+  });
+  var stage = $('stage'); stage.innerHTML = '';
+  [renderClues, renderDetails, renderCombine][st.mode](stage);
+  $('count').textContent = 'Item ' + (cur() + 1) + ' of ' + mode().n();
+  $('prev').disabled = cur() === 0;
+  $('next').disabled = cur() === mode().n() - 1;
+  renderBoard();
+}
+
+/* ----- Clue Hunt ----- */
+function renderClues(stage) {
+  var it = CLUES[cur()];
+  stage.appendChild(el('p', 'eyebrow', 'Clue Hunt · Find the meaning from the words around it'));
+  var big = el('p', 'big');
+  it.toks.forEach(function (t) {
+    if (t[0] === 'w') { big.appendChild(el('span', 'w', t[1])); }
+    else if (t[0] === 'c' && st.step >= 1) { big.appendChild(el('span', 'c', t[1])); }
+    else { big.appendChild(document.createTextNode(t[1])); }
+  });
+  stage.appendChild(big);
+  stage.appendChild(el('p', 'mid', 'What does ' + it.word + ' mean?'));
+  if (st.step === 0) { stage.appendChild(el('p', 'frame', 'Talk with your partner: “I think ___ means ___ because the text says ___.”')); }
+  if (st.step >= 1) { stage.appendChild(el('span', 'pill', it.type + ' clue')); }
+  if (st.step >= 2) { stage.appendChild(el('div', 'meaning', it.word + ' = ' + it.meaning)); }
+  $('act').textContent = st.step === 0 ? 'Show the clue' : st.step === 1 ? 'Show the meaning' : (cur() < CLUES.length - 1 ? 'Next word ▶' : 'Done!');
+}
+
+/* ----- Detail Builder ----- */
+function detailTokens(k) {
+  var s = st.slots, out = [[k.det, null]];
+  if (s.kind) out.push([' ' + s.kind, 'kind']);
+  out.push([' ' + k.noun + ' ' + k.verb, null]);
+  if (s.how) out.push([' ' + s.how, 'how']);
+  if (s.where) out.push([' ' + s.where, 'where']);
+  if (s.when) out.push([' ' + s.when, 'when']);
+  if (s.why) out.push([' ' + (/^because\b/i.test(s.why) ? s.why : 'because ' + s.why), 'why']);
+  out.push(['.', null]);
+  return out;
+}
+function renderDetails(stage) {
+  var k = DETAILS[cur()];
+  stage.appendChild(el('p', 'eyebrow', 'Detail Builder · Ask a question, add a detail'));
+  var big = el('p', 'big');
+  detailTokens(k).forEach(function (t) { big.appendChild(el('span', t[1] ? 'd s-' + t[1] : '', t[0])); });
+  stage.appendChild(big);
+  var count = Object.keys(st.slots).length;
+  stage.appendChild(el('p', 'frame', count ? count + ' detail' + (count > 1 ? 's' : '') + ' added. Same doer, same action, more information!' : 'Start with the short sentence. Tap a question to add a detail.'));
+  var row = el('div', 'slots');
+  SLOTS.forEach(function (s) {
+    var b = el('button', 'slot' + (st.slots[s[0]] ? ' has' : ''), s[1]); b.type = 'button';
+    b.setAttribute('aria-pressed', st.open === s[0]);
+    b.onclick = function () { st.open = s[0]; render(); };
+    row.appendChild(b);
+  });
+  stage.appendChild(row);
+  var p = el('div', 'panel'), chips = el('div', 'chips'), key = st.open;
+  k[key].forEach(function (opt) {
+    var on = st.slots[key] === opt;
+    var c = el('button', 'chip' + (on ? ' on' : ''), opt); c.type = 'button';
+    c.onclick = function () { if (on) { delete st.slots[key]; } else { st.slots[key] = opt; } render(); };
+    chips.appendChild(c);
+  });
+  var inp = el('input'); inp.type = 'text'; inp.placeholder = 'Type a class idea'; inp.setAttribute('aria-label', 'Type a class idea');
+  var add = el('button', 'chip alt', 'Add'); add.type = 'button';
+  var commit = function () { var v = inp.value.trim(); if (v) { st.slots[key] = v; render(); } };
+  add.onclick = commit; inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); commit(); } };
+  var clr = el('button', 'chip alt', 'Clear all'); clr.type = 'button'; clr.onclick = function () { st.slots = {}; render(); };
+  chips.appendChild(inp); chips.appendChild(add); chips.appendChild(clr);
+  p.appendChild(chips); stage.appendChild(p);
+  $('act').textContent = 'Next sentence ▶';
+}
+
+/* ----- Combine Lab ----- */
+function renderCombine(stage) {
+  var it = COMBINE[cur()];
+  stage.appendChild(el('p', 'eyebrow', 'Combine Lab · Pick a joining word and test it'));
+  var pair = el('div', 'pair');
+  pair.appendChild(el('div', 'sent', it.a)); pair.appendChild(el('div', 'sent', it.b));
+  stage.appendChild(pair);
+  var j = el('div', 'join');
+  JOINS.forEach(function (w) {
+    var b = el('button', 'jw', w); b.type = 'button'; b.setAttribute('aria-pressed', st.pick === w);
+    b.onclick = function () { st.pick = st.pick === w ? null : w; render(); };
+    j.appendChild(b);
+  });
+  stage.appendChild(j);
+  if (st.pick) {
+    var r = it.res[st.pick], res = el('div', 'res ' + r[0]); richText(res, r[1]); stage.appendChild(res);
+    var tagText = r[0] === 'best' ? '✔ Good match!' : r[0] === 'ok' ? 'Possible. Is there a better word?' : 'Hmm. Say it out loud. Does it make sense?';
+    stage.appendChild(el('p', 'tag', tagText));
+    if (r[2]) { stage.appendChild(el('p', 'note', r[2])); }
+  } else {
+    stage.appendChild(el('p', 'frame', 'Think first: how are the two ideas connected? Then test a word.'));
+  }
+  if (st.showBest) {
+    var bl = el('div', 'best-list'); bl.appendChild(el('p', 'eyebrow', 'Good answers'));
+    JOINS.forEach(function (w) { var r2 = it.res[w]; if (r2[0] === 'best') { var d = el('div'); richText(d, r2[1]); bl.appendChild(d); } });
+    stage.appendChild(bl);
+  }
+  $('act').textContent = st.showBest ? 'Next sentences ▶' : 'Show good answers';
+}
+
+/* ----- navigation ----- */
+function go(d) {
+  var n = mode().n(), i = st.idx[st.mode] + d;
+  if (i < 0 || i >= n) return;
+  st.idx[st.mode] = i; reset(); render();
+}
+function act() {
+  if (st.mode === 0) { if (st.step < 2) { st.step++; render(); } else if (cur() < CLUES.length - 1) { go(1); } }
+  else if (st.mode === 1) { go(1); }
+  else { if (!st.showBest) { st.showBest = true; render(); } else { go(1); } }
+}
+$('prev').onclick = function () { go(-1); };
+$('next').onclick = function () { go(1); };
+$('act').onclick = act;
+document.addEventListener('keydown', function (e) {
+  var t = e.target.tagName;
+  if (t === 'INPUT') { return; }
+  if (t === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) { return; }
+  if (e.key === 'ArrowRight') { go(1); }
+  else if (e.key === 'ArrowLeft') { go(-1); }
+  else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); act(); }
+  else if (e.key === '1' || e.key === '2' || e.key === '3') { st.mode = Number(e.key) - 1; reset(); render(); }
+});
+
+/* ----- tools ----- */
+function setSize(n) { st.size = Math.max(20, Math.min(40, n)); document.documentElement.style.fontSize = st.size + 'px'; }
+$('b-small').onclick = function () { setSize(st.size - 2); };
+$('b-big').onclick = function () { setSize(st.size + 2); };
+$('b-hc').onclick = function () { var on = !document.body.classList.contains('hc'); document.body.classList.toggle('hc', on); this.setAttribute('aria-pressed', on); };
+$('b-score').onclick = function () { st.boardOn = !st.boardOn; this.setAttribute('aria-pressed', st.boardOn); renderBoard(); };
+function renderBoard() {
+  var b = $('board'); b.classList.toggle('show', st.boardOn);
+  if (!st.boardOn) return;
+  if (b.childNodes.length === st.teams.length) { st.teams.forEach(function (t, i) { b.childNodes[i].querySelector('.sc').textContent = t.s; }); return; }
+  b.innerHTML = '';
+  st.teams.forEach(function (t) {
+    var d = el('div', 'team'), inp = el('input'); inp.type = 'text'; inp.value = t.n; inp.setAttribute('aria-label', 'Team name');
+    inp.oninput = function () { t.n = inp.value; };
+    var m = el('button', null, '−'); m.type = 'button'; m.setAttribute('aria-label', 'Subtract a point');
+    var s = el('span', 'sc', t.s); var p = el('button', null, '+'); p.type = 'button'; p.setAttribute('aria-label', 'Add a point');
+    m.onclick = function () { t.s--; s.textContent = t.s; }; p.onclick = function () { t.s++; s.textContent = t.s; };
+    d.appendChild(inp); d.appendChild(m); d.appendChild(s); d.appendChild(p); b.appendChild(d);
+  });
+}
+var tm = null, left = 0;
+function clockTick() {
+  var c = $('clock');
+  if (left > 0) { left--; c.textContent = left; c.classList.remove('done'); if (left === 0) { c.textContent = 'Time!'; c.classList.add('done'); clearInterval(tm); tm = null; setTimeout(function () { if (!tm) c.textContent = ''; }, 4000); } }
+}
+document.querySelectorAll('[data-t]').forEach(function (b) {
+  b.onclick = function () { clearInterval(tm); left = Number(b.getAttribute('data-t')); $('clock').textContent = left; $('clock').classList.remove('done'); tm = setInterval(clockTick, 1000); };
+});
+
+window.REVIEW = { CLUES: CLUES, DETAILS: DETAILS, COMBINE: COMBINE };
+render();
+</script>
+</body>
+</html>
